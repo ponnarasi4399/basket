@@ -1,0 +1,44 @@
+/* Navbar.css */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-left .logo {
+  cursor: pointer;
+  font-size: 24px;
+  color: #1890ff;
+  font-weight: bold;
+}
+
+.navbar-middle {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 30px;
+}
+
+.navbar-middle .ant-input-search {
+  width: 100%;
+  max-width: 800px; /* ✅ Make it longer */
+}
+
+.navbar-middle .ant-input-search .ant-input-group-addon button {
+  order: -1; /* ✅ Move search icon to the left */
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+}
+
+.navbar-middle .ant-input-search .ant-input {
+  border-radius: 0 6px 6px 0;
+}
+
+.navbar-right {
+  display: flex;
+  gap: 12px;
+}
