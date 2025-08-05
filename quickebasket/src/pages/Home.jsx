@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { Carousel, Card, Row, Col, Typography } from 'antd';
 import Navbar from '../components/Navbar';
 import '../styles/Home.css';
+import bannerImage from '../assets/flights.jpg'; // change path as needed
+
 
 // Import slide images
 import slide1 from '../assets/slides/slides1.jpg';
@@ -18,6 +20,9 @@ const { Title, Paragraph } = Typography;
 const Home = () => {
   const [mobiles, setMobiles] = useState([]);
   const [offers, setOffers] = useState([]);
+  const [rakshbandhan, setRakshbandhan] = useState([]);
+  const [furniture, setFurniture] = useState([]);
+  const [fashion, setFuashion] = useState([]);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -40,6 +45,61 @@ const Home = () => {
       { name: 'Dinner Sets', option: 'From ₹499', image: new URL('../assets/home/sets.png', import.meta.url).href, path: 'mobile' },
     ];
     setOffers(offerData);
+      const rakshbandhanData = [
+    {
+      name: 'Wallets',
+      option: 'From ₹50',
+      image: new URL('../assets/rakshbandhan/wallets.png', import.meta.url).href,
+      path: 'mobile',
+    },
+    {
+      name: 'Jewellery',option: 'Min. 70% Off',
+      image: new URL('../assets/rakshbandhan/jewellery.png', import.meta.url).href,
+      path: 'mobile',
+    },
+    {
+      name: "Wonen's Sarees",option: 'Special offer',
+      image: new URL('../assets/rakshbandhan/sarees.png', import.meta.url).href,
+      path: 'mobile',
+    },
+    {
+      name: "Women's Tops",option: 'Min. 50% Off',
+      image: new URL('../assets/rakshbandhan/tops.png', import.meta.url).href,
+      path: 'mobile',
+    },
+    {
+      name: 'Wrist Watches',option: 'Min. 90% Off',
+      image: new URL('../assets/rakshbandhan/watches.png', import.meta.url).href,
+      path: 'mobile',
+    },
+    {
+      name: 'Topwear',option: 'Min. 50% Off',
+      image: new URL('../assets/rakshbandhan/topwear.png', import.meta.url).href,
+      path: 'mobile',
+    },
+  ];
+
+  setRakshbandhan(rakshbandhanData);
+  
+    const furnitureData = [
+      { name: 'Bean Bag', option: 'From ₹999', image: new URL('../assets/furniture/bean.png', import.meta.url).href, path: 'mobile' },
+      { name: 'Portable laptotable', option: 'From ₹399', image: new URL('../assets/furniture/portable.png', import.meta.url).href, path: 'tv' },
+      { name: 'Office Chairs', option: 'From ₹2490', image: new URL('../assets/furniture/office.png', import.meta.url).href, path: 'electronics' },
+      { name: 'Furniture deals', option: 'From ₹1999', image: new URL('../assets/furniture/bet.png', import.meta.url).href, path: 'mobile' },
+      { name: 'wardobe', option: 'From ₹2,999', image: new URL('../assets/furniture/wardrobe.png', import.meta.url).href, path: 'mobile' },
+      { name: 'Tables', option: 'From ₹5999', image: new URL('../assets/furniture/sofas.png', import.meta.url).href, path: 'mobile' },
+    ];
+   setFurniture(furnitureData); 
+   const fashionData = [
+      { name: "Men's Vests", option: "Trending", image: new URL('../assets/fashion/vests.png', import.meta.url).href, path: 'mobile' },
+      { name: "Women's Dresses", option: 'Min.50% Off', image: new URL('../assets/fashion/dresse.png', import.meta.url).href, path: 'tv' },
+      { name: "Men's cargose", option: 'Min.50% Off', image: new URL('../assets/fashion/cargos.png', import.meta.url).href, path: 'electronics' },
+      { name: "Men's casual Shoes", option: 'Min.70% Off', image: new URL('../assets/fashion/casual.png', import.meta.url).href, path: 'mobile' },
+      { name: "Women's Sarees", option: 'Special Offers', image: new URL('../assets/fashion/womensarsee.png', import.meta.url).href, path: 'mobile' },
+      { name: "women's cargos", option: 'Min.50% Off', image: new URL('../assets/fashion/cargos.png', import.meta.url).href, path: 'mobile' },
+    ];
+   setFuashion(fashionData);
+
   }, []);
 
   const slideImages = [slide1, slide2, slide3, slide4, slide5, slide6, slide7];
@@ -118,6 +178,66 @@ const Home = () => {
           ))}
         </Row>
       </div>
+
+      {/* Rakshbandhan Specials Section */}
+      <div className="home-section">
+      <Title level={2} className="home-heading">Rakshbandhan Specials</Title>
+      <Row gutter={[16, 16]}>
+       {rakshbandhan.map((item, idx) => (
+      <Col key={idx} xs={12} sm={8} md={6} lg={4}>
+        <Card
+          hoverable
+          onClick={() => navigate(`/category/${item.path}`)}
+          cover={<img alt={item.name} src={item.image} className="rakshbandhan-image" />}
+        >
+          <Card.Meta title={item.name} description={item.option} />
+        </Card>
+      </Col>
+    ))}
+  </Row>
+  </div>
+  {/* Static Banner Image Section */}
+        <div className="single-image-container">
+          <img src={bannerImage} alt="Special Offer" className="single-image" />
+        </div>
+        
+     <div className="home-section">
+  <Title level={2} className="home-heading">Furniture</Title>
+  <Row gutter={[16, 16]}>
+    {furniture.map((item, idx) => (
+      <Col key={idx} xs={12} sm={8} md={6} lg={4}>
+        <Card
+          hoverable
+          onClick={() => navigate(`/category/${item.path}`)}
+          cover={<img alt={item.name} src={item.image} className="furniture-image" />}
+        >
+          <Card.Meta title={item.name} description={item.option} />
+        </Card>
+      </Col>
+    ))}
+  </Row>
+</div>
+      
+
+      <div className="home-section">
+  <Title level={2} className="home-heading">Furniture</Title>
+  <Row gutter={[16, 16]}>
+    {fashion.map((item, idx) => (
+      <Col key={idx} xs={12} sm={8} md={6} lg={4}>
+        <Card
+          hoverable
+          onClick={() => navigate(`/category/${item.path}`)}
+          cover={<img alt={item.name} src={item.image} className="fashion-image" />}
+        >
+          <Card.Meta title={item.name} description={item.option} />
+        </Card>
+      </Col>
+    ))}
+  </Row>
+</div>
+
+
+
     </>
   );
 };

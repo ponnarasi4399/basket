@@ -1,93 +1,126 @@
-/* Home.css */
-
-/* Navbar padding */
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+/* General Section Layout */
+.home-section {
+  padding: 24px;
+  margin-top: 20px;
+  background-color: #f8f8f8;
+   border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Horizontal category card styles */
+.home-heading {
+  text-align: center;
+  margin-bottom: 24px;
+  font-weight: bold;
+}
+
+/* Horizontal Category Navigation */
 .horizontal-category-container {
   display: flex;
   overflow-x: auto;
-  gap: 16px;
   padding: 16px;
-  margin-top: 20px;
-  background-color: #fafafa;
-  border: 1px solid #e0e0e0;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.horizontal-category-card {
-  min-width: 120px;
-  flex-shrink: 0;
-  text-align: center;
-  transition: transform 0.2s ease;
-}
-
-.horizontal-category-card:hover {
-  transform: scale(1.05);
+  gap: 16px;
   
 }
 
+.horizontal-category-container::-webkit-scrollbar {
+  display: none;
+}
+
+.horizontal-category-card {
+  min-width: 100px;
+  text-align: center;
+ 
+}
+
 .horizontal-category-img {
-  height: 70px;
+  height: 80px;
   object-fit: contain;
   padding: 8px;
 }
 
-/* Carousel styles */
+/* Carousel Styles */
 .carousel-container {
-  margin: 20px;
-  border-radius: 12px;
+  margin: 16px;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .slide-image {
   width: 100%;
-  height: 300px;
+  max-height: 400px;
   object-fit: cover;
+  display: block;
 }
 
-/* Section spacing */
-.home-section {
-  margin: 40px 20px;
-  border: 1px solid #e0e0e0;
-}
-
-.home-heading {
-  margin-bottom: 20px;
-  font-weight: 600;
-}
-
-/* Product card images */
-.mobile-image,
-.offer-image {
-  height: 150px;
+/* Mobile Product Cards */
+.mobile-image {
+  height: 200px;
   object-fit: contain;
-  padding: 10px;
-  
+  padding: 16px;
 }
 
-/* Responsive tweaks */
-@media (max-width: 768px) {
-  .slide-image {
-    height: 200px;
-  }
-
-  .horizontal-category-container {
-    gap: 8px;
-    padding: 12px;
-  }
-
-  .horizontal-category-card {
-    min-width: 90px;
-  }
-
-  .mobile-image,
-  .offer-image {
-    height: 120px;
-  }
+/* Special Offer Product Cards */
+.offer-image {
+  height: 200px;
+  object-fit: contain;
+  padding: 16px;
 }
+
+/* Rakshbandhan Specials */
+.rakshbandhan-image {
+  height: 200px;
+  object-fit: contain;
+  padding: 16px;
+}
+
+/* Ant Design Cards */
+.ant-card {
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+
+.ant-card:hover {
+  transform: scale(1.03);
+}
+
+/* Typography Tweaks */
+.ant-card-meta-title {
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.ant-card-meta-description {
+  font-size: 0.85rem;
+  text-align: center;
+  color: #555;
+}
+.single-image-container {
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  background-color: #fff;
+}
+
+.single-image {
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.furniture-image {
+  height: 200px;
+  object-fit: contain;
+  padding: 16px;
+}
+
+.fashion-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
