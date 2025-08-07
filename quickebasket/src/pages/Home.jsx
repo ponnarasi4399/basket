@@ -23,6 +23,10 @@ const Home = () => {
   const [rakshbandhan, setRakshbandhan] = useState([]);
   const [furniture, setFurniture] = useState([]);
   const [fashion, setFuashion] = useState([]);
+  const [homedecor, setHomedecor] = useState([]);
+  const [appliances, setAppliances] = useState([]);
+  const [electronics, setElectronics] = useState([]);
+  const [beauty, setBeauty] = useState([]);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -99,6 +103,42 @@ const Home = () => {
       { name: "women's cargos", option: 'Min.50% Off', image: new URL('../assets/fashion/cargos.png', import.meta.url).href, path: 'mobile' },
     ];
    setFuashion(fashionData);
+   const homedecorData = [
+      { name: "Plants Saplings", option:'Min.50% Off', image: new URL('../assets/homedecor/plants.png', import.meta.url).href, path: 'mobile' },
+      { name: "Wall Clock", option: 'Min.50% Off', image: new URL('../assets/homedecor/wall clock.png', import.meta.url).href, path: 'tv' },
+      { name: "Kitchen Racks", option: 'Min.50% Off', image: new URL('../assets/homedecor/rack.png', import.meta.url).href, path: 'electronics' },
+      { name: "Mosquito killers", option: 'Min.50% Off', image: new URL('../assets/homedecor/mosquitokillers.png', import.meta.url).href, path: 'mobile' },
+      { name: "Pillows", option: 'Min.50% Off',image: new URL('../assets/homedecor/pillows.png', import.meta.url).href, path: 'mobile' },
+      { name: "Mosquito Net", option: 'Min.50% Off', image: new URL('../assets/homedecor/mosquitonet.png', import.meta.url).href, path: 'mobile' },
+    ];
+   setHomedecor(homedecorData);
+   const appliancesData = [
+      { name: "Samaung TVS", option:'Form 10,541', image: new URL('../assets/appliances/tv.png', import.meta.url).href, path: 'mobile' },
+      { name: "Trending Deals", option: 'Form 616/m', image: new URL('../assets/appliances/deals.png', import.meta.url).href, path: 'tv' },
+      { name: "Refrigertors", option: 'Form 9,990', image: new URL('../assets/appliances/refrigerators.png', import.meta.url).href, path: 'electronics' },
+      { name: "kitchen Essentials", option: 'from 1249', image: new URL('../assets/appliances/kitchen.png', import.meta.url).href, path: 'mobile' },
+      { name: "Home Essentials", option: 'Shop Now!',image: new URL('../assets/appliances/essential.png', import.meta.url).href, path: 'mobile' },
+      { name: "Fans & Coolers", option: 'From 1,309', image: new URL('../assets/appliances/coolers.png', import.meta.url).href, path: 'mobile' },
+    ];
+   setAppliances(appliancesData);
+    const electronicsData = [
+      { name: "Colling Pads", option:'From 599', image: new URL('../assets/electronics/cooling.png', import.meta.url).href, path: 'mobile' },
+      { name: "TOP Rated Keyboards", option: 'From 299', image: new URL('../assets/electronics/keyboard.png', import.meta.url).href, path: 'tv' },
+      { name: "Best Selling Mouse", option: 'From 249', image: new URL('../assets/electronics/mouse.png', import.meta.url).href, path: 'electronics' },
+      { name: "Premlium Smartwatches", option: 'From 3,099', image: new URL('../assets/electronics/smartwatc.png', import.meta.url).href, path: 'mobile' },
+      { name: "Samsung Snapdragon", option: 'Just 54,990',image: new URL('../assets/electronics/lapetop.png', import.meta.url).href, path: 'mobile' },
+      { name: "Bestselling Projectors", option: 'From 4,499', image: new URL('../assets/electronics/projectors.png', import.meta.url).href, path: 'mobile' },
+    ];
+   setElectronics(electronicsData);
+   const beautyData = [
+      { name: "Car & Bike Accessories", option:'Min.30% Off', image: new URL('../assets/beauty/bikeaccessoric.png', import.meta.url).href, path: 'mobile' },
+      { name: "Baby Strollers", option: 'under 499', image: new URL('../assets/beauty/babystrollers.png', import.meta.url).href, path: 'tv' },
+      { name: "Pet Food", option: 'from 99', image: new URL('../assets/beauty/petfood.png', import.meta.url).href, path: 'electronics' },
+      { name: "Dry Friut & Nats", option: 'Upto 65% Off', image: new URL('../assets/beauty/dryfruits.png', import.meta.url).href, path: 'mobile' },
+      { name: "Toys and Games", option: 'Upto 50% Off',image: new URL('../assets/beauty/toys.png', import.meta.url).href, path: 'mobile' },
+      { name: "Perfume & more", option: 'Min.50% Off', image: new URL('../assets/beauty/perfume.png', import.meta.url).href, path: 'mobile' },
+    ];
+   setBeauty(beautyData);
 
   }, []);
 
@@ -220,14 +260,32 @@ const Home = () => {
       
 
       <div className="home-section">
+        <Title level={2} className="home-heading">Furniture</Title>
+          <Row gutter={[16, 16]}>
+            {fashion.map((item, idx) => (
+              <Col key={idx} xs={12} sm={8} md={6} lg={4}>
+                <Card
+                   hoverable
+            onClick={() => navigate(`/category/${item.path}`)}
+            cover={<img alt={item.name} src={item.image} className="fashion-image" />}
+             >
+             <Card.Meta title={item.name} description={item.option} />
+             </Card>
+             </Col>
+              ))}
+              </Row>
+      </div>
+
+      
+      <div className="home-section">
   <Title level={2} className="home-heading">Furniture</Title>
   <Row gutter={[16, 16]}>
-    {fashion.map((item, idx) => (
+    {homedecor.map((item, idx) => (
       <Col key={idx} xs={12} sm={8} md={6} lg={4}>
         <Card
           hoverable
           onClick={() => navigate(`/category/${item.path}`)}
-          cover={<img alt={item.name} src={item.image} className="fashion-image" />}
+          cover={<img alt={item.name} src={item.image} className="homedecor-image" />}
         >
           <Card.Meta title={item.name} description={item.option} />
         </Card>
@@ -236,7 +294,75 @@ const Home = () => {
   </Row>
 </div>
 
+          
+      <div className="home-section">
+  <Title level={2} className="home-heading">Furniture</Title>
+  <Row gutter={[16, 16]}>
+    {homedecor.map((item, idx) => (
+      <Col key={idx} xs={12} sm={8} md={6} lg={4}>
+        <Card
+          hoverable
+          onClick={() => navigate(`/category/${item.path}`)}
+          cover={<img alt={item.name} src={item.image} className="homedecor-image" />}
+        >
+          <Card.Meta title={item.name} description={item.option} />
+        </Card>
+      </Col>
+    ))}
+  </Row>
+</div>
+      
+      <div className="home-section">
+  <Title level={2} className="home-heading">Furniture</Title>
+  <Row gutter={[16, 16]}>
+    {appliances.map((item, idx) => (
+      <Col key={idx} xs={12} sm={8} md={6} lg={4}>
+        <Card
+          hoverable
+          onClick={() => navigate(`/category/${item.path}`)}
+          cover={<img alt={item.name} src={item.image} className="appliances-image" />}
+        >
+          <Card.Meta title={item.name} description={item.option} />
+        </Card>
+      </Col>
+    ))}
+  </Row>
+</div>
 
+              <div className="home-section">
+  <Title level={2} className="home-heading">Furniture</Title>
+  <Row gutter={[16, 16]}>
+    {electronics.map((item, idx) => (
+      <Col key={idx} xs={12} sm={8} md={6} lg={4}>
+        <Card
+          hoverable
+          onClick={() => navigate(`/category/${item.path}`)}
+          cover={<img alt={item.name} src={item.image} className="electoronics-image" />}
+        >
+          <Card.Meta title={item.name} description={item.option} />
+        </Card>
+      </Col>
+    ))}
+  </Row>
+</div>
+       <div className="home-section">
+  <Title level={2} className="home-heading">Furniture</Title>
+  <Row gutter={[16, 16]}>
+    {beauty.map((item, idx) => (
+      <Col key={idx} xs={12} sm={8} md={6} lg={4}>
+        <Card
+          hoverable
+          onClick={() => navigate(`/category/${item.path}`)}
+          cover={<img alt={item.name} src={item.image} className="beauty-image" />}
+        >
+          <Card.Meta title={item.name} description={item.option} />
+        </Card>
+      </Col>
+    ))}
+  </Row>
+</div>
+
+ 
 
     </>
   );
